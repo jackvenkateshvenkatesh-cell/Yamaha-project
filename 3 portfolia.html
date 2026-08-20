@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <!-- <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head> -->
+    <style>
+        .header {
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            width: 100%;
+            margin-top: 20px;
+            background-color: rgb(7, 64, 207);
+            color:white;
+            cursor: pointer;
+            transition: 0.4s; 
+            z-index: 1000;
+            
+        }
+        .header:hover{
+            color: #ffd700;
+            text-shadow: 0 0 10px yellow;
+            transform: scale(1.05);
+        }
+
+        #images-sector {
+            margin-left: 0px;
+            gap: 2;
+        }
+
+        .logo {
+            padding-top: 20px;
+            margin-left: -300px;
+
+            /* margin-left: -1000px; */
+
+        }
+
+        .navbar ul,
+        li {
+            display: flex;
+            padding: 10px;
+
+        }
+
+        .navbar2 ul,
+        li {
+            display: flex;
+            margin-left: auto;
+            text-align: left;
+        }
+
+        ul {
+            float: right;
+            display: flex;
+
+        }
+
+        .image .imgsec1 {
+            display: flex;
+            flex-direction: row;
+
+
+        }
+
+        .image .imgsec2 {
+            display: flex;
+            flex-direction: row;
+
+        }
+        /* product */
+
+         .nav{
+         
+                display:grid;
+                grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+                gap:20px;
+            
+            /* display: flex ; */
+            flex-wrap: wrap;
+            width: 90%;
+            margin: 30px auto;
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            padding: 10%;
+
+         }
+         .card{
+            border: 3px grey solid;
+            box-sizing: border-box;
+            border-radius:10px;
+            margin: 10px;
+            padding: 20px; 
+            align-items: center;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+
+         }
+         .card:hover{
+            background-color: skyblue;
+            transition: 1s;
+            padding: 15px;
+            box-shadow: 3px 6px 12px rgba(0,1,1,.6);
+         }
+       .card img{
+        display: flex;
+        width: 100%;
+        justify-content: center;
+        object-fit:contain;
+        height: 100%;
+        
+       }
+       /* bank details */
+       .bank-form{
+        width: 350px;
+        margin: 50px auto;
+        padding: 20px;
+        font-size: 20px;
+        font-weight:bold ;
+        background-color: rgb(7, 64, 207);
+        border: 2px solid black;
+        border-radius: 8px;
+        box-sizing: border-box;
+        box-shadow: 1px 4px 12px rgba(1, 1, 1, 0.2);
+        background-image:url(https://www.nelsonmullins.com/storage/4oWnpn9tVo1G7Qzs3WoOdzMtgMrgxpFP75fXcBzD.jpg)
+      }
+      .container-fluid input{
+        border: 2px  solid black;
+        border-radius: 4px;
+        padding: 15px;
+        font-size: 15px;
+        text-align: center;
+
+      }
+       /* -- contact */
+
+        .contact{
+            background-color: blue;
+        }
+        input,button{
+            background-color: whitesmoke;
+            border-radius: 10px;
+            padding: 5px;
+            color: black;
+            font-weight: bold;
+        }
+        select{
+            background-color: whitesmoke;
+            border-radius: 10px;
+            padding: 5px;
+            color: black;
+            font-weight: bold;
+        }
+        /* footer */
+
+        footer{
+            background-color: rgb(38, 16, 231);
+            color: white;
+            display: flex;
+            justify-content: center;
+        }
+        footer i{
+            font-size: 30px;
+            align-items: center;
+            margin-top: 15px;
+            margin-left: 20px;
+            color:black;
+
+        }
+        .navbar a{
+            text-decoration: none;
+            border: 2px solid black;
+            padding: 5px;
+            font-weight: bold;
+            border-radius: 10px;
+            background-color: white;
+        }
+        .navbar a:hover{
+            background-color: aquamarine;
+            box-shadow: 2px 2px 2px ;
+        }
+        #service-form{
+            width: 400px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: rgb(7, 64, 207);
+            border-radius: 10px;
+            text-align: center;
+        }
+    </style>
+    <script>
+         function sub(){
+        alert('Thanks for submitting')
+         }
+         function show(){
+            let menu=document.getElementById("showmenu");
+            if(menu.style.display=="block"){
+                menu.style.display="none";
+            }
+            else{
+                menu.style.display="block";
+            }
+         }
+        function card(){
+            alert('click on the image to know more about the product')
+        }
+        function serviceform(){
+            alert('thanks for submitting your service request, we will contact you soon')
+        }
+        
+    </script>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <div class="header">
+        <h1 class="navbar navbar-expand-lg loading"> WELCOME TO YAMAHA SHOWROOM </h1>
+    
+        <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid" style="background-color:  rgb(7, 64, 207);">
+                <button onclick="show()" class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarTogglerDemo01" aria-controls="navbarTogglerDemo01" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+             
+                <div id="showmenu">
+
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="#home">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#Product">Product</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#Service">Service</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#Contact">Contact</a>
+                        </li>
+                    </ul>
+    
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- HOME -->
+    <section id="home">
+        <marquee behavior="scroll" direction="left"
+            style="background-color:black; color:white ; padding:10px;font-stretch: condensed;">
+            🔥 welocome to Yamaha Showroom | collection of all models avaliable | Test Ride Available | Book Now! 🔥
+        </marquee>
+        <marquee behavior="" direction="" style="font-weight: bolder;color: white;background-color: rgb(194, 15, 15);">
+            Dealerships often bundles 50% off genuine accessories for Gifts🎁
+            and a free helmet on new purchases</marquee>
+        <article id="images-sector">
+            
+            <div class="image">
+                <div id="carouselExample" class="carousel slide">
+                    <div class="carousel-inner">
+                        <div class="carousel-item active"  data-bs-interval="10000">
+                            <video autoplay loop muted playsinline class="background-clip" src="video.mp4"
+                            type
+                            ="video/mp4"  class="d-block w-100" width="100%" height="100%">
+                            </video>
+                       </div>
+                        <div class="carousel-item"  data-bs-interval="2000">
+                            <img src="https://www.yamaha-motor-india.com/theme/v4/images/presskit/images/2025/r15v4-high-resolution.jpg?v=15"
+                                alt="" class="d-block w-100" alt="..." width="100% " height="100%">
+                        </div>
+                        <div class="carousel-item"  data-bs-interval="2000">
+                            <img src="https://wallpapercat.com/w/full/a/a/5/10962-3840x2160-desktop-4k-yamaha-background.jpg"
+                                alt="" width="100%" height="100%">
+                        </div>
+                        <div class="carousel-item"  data-bs-interval="3000">
+                            <img src="https://wallpaperaccess.com/full/5422242.jpg" alt="" width="100%" height="100%">
+                        </div>
+                        <div class="carousel-item" data-bs-interval="2000">
+                            <img src="https://www.yamaha-motor-india.com/theme/v4/images/presskit/images/2025/FZ-X_hybrid-high-resolution.jpg?v=5
+                        " alt="" width="100%" height="100%">
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample"
+                        data-bs-intervel="2000" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#carouselExample"
+                        data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
+    </section>
+    <!-- PRODUCT -->
+    <section id="Product">
+        <div class="header">
+            <h1>Product</h1>
+        </div>
+        <h2 style="text-align: center;">Motorcycles</h2>
+        <div class="nav">
+            <div class="container-1 card" onclick="card()">
+                <img src="data:image/jpeg;base64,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
+                " alt="">
+                <p>YAMAHA CBZ</p>
+                <button><a href="#bank-details">Try it & Buy it</a></button>
+            </div>
+            <div class="container-1 card" onClick="card()">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRNznoq_Zkj9zAOpkCJib9SJHeQogMjanmQQ&s
+                " alt="">
+                <p>YAMAHA R15</p>
+                <button><a href="#bank-details">Try it & Buy it</a></button>
+            </div>
+            <div class="container-1 card" onClick="card()">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-5kYPfACLSxlCmW7oM6dr9IkoOzjcKa3j9w&s
+            " alt="">
+                <p>YAMAHA Fz</p>
+                <button><a href="#bank-details">Try it & Buy it</a></button>
+            </div>
+            <div class="container-1 card" onClick="card()">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwytiJg6diMF59isKx_z7TAwfj7ScCR6WiiA&s
+            " alt="">
+                <p>YAMAHA MT</p>
+                <button><a href="#bank-details">Try it & Buy it</a></button>
+            </div>
+            <div class="container-1 card" onClick="card()">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTApYRmoVn5jgoaBBegnYeJZBA_2YitEJB2Kg&s
+            " alt="">
+                <p>YAMAHA FZs</p>
+                <button><a href="#bank-details">Try it & Buy it</a></button>
+            </div>
+            <div class="container-1 card" onClick="card()">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxCJuxxiACC6ZiOV9w2fWV53lCYRbhLjod8g&s
+            " alt="">
+                <p>YAMAHA R15M</p>
+                <button><a href="#bank-details">Try it & Buy it</a></button>
+            </div>
+        </div>
+        <div id="bank-details">
+            <center>
+                <h1> Bank Details Form </h1>
+                <div class="container-fluid">
+                    <form action="" class="bank-form">
+                        Enter Your Name : <br><br><input type="text" placeholder="Enter your name" required><br><br><br>
+                        Enter Your Number : <br><br> <input type="number" placeholder="Enter your number" required><br><br><br>
+                        Enter Bank Name : <br> <br><input type="text" placeholder="Enter your bank name" required><br><br><br>
+                        Enter Bank Account No : <br><br><input type="number" placeholder="Enter your Account Number "
+                            required><br><br><br>
+                        Enter Bank IFSC code : <br><br> <input type="text" placeholder="Enter your Bank IFSC Code" required>
+                        <br><br><br>
+    
+                        <button onclick="sub()" style="cursor: pointer;">Submit</button>
+    
+                    </form>
+                </div>
+            </center>
+    
+        </div>
+    </section>
+    <!-- SERVICE -->
+    <section id="Service">
+        <h1 style="text-align: center;font-size: 40px; background-color: blue;"> <b>Service</b></h1>
+        <div class="header">
+            <img src="https://www.yamaha-motor-india.com/theme/v4/images/yamaha_logo-black.webp?v=5" alt="">
+        </div>
+        <img src="https://www.yamaha-motor-india.com/theme/v4/images/service/warranty/Extended-Warranty-main-banner.webp?v=5
+            " alt="" width="100%" height="100%">
+        <h1 style="text-align: center;font-size: 40px; background-color: blue;"> <b>Book Your Service</b></h1>
+    
+        <div id="service-form">
+            <form action="">
+                <label for="name">Name:</label><br>
+                <input type="text" placeholder="Enter your name" required><br><br>
+                <label for="number">Mobile Number:</label><br>
+                <input type="number" placeholder="Enter your number" required><br><br>
+                <label for="email">Email:</label><br>
+                <input type="text" placeholder="Enter your email" required><br><br>
+                <label for="service">Service Type:</label><br>
+                <select name="service" id="service">
+                    <option value="">--Select Service Type--</option>
+                    <option value="">Regular Service</option>
+                    <option value="">Repair Service</option>
+                    <option value="">Extended Warranty</option>
+                    <option value="">Accidental Repair</option>
+                </select><br><br>
+                <label for="city">City:</label><br>
+                <select name="city" id="city">
+                    <option value="">--Select City--</option>
+                    <option value="">Chennai</option>
+                    <option value="">Coimbatore</option>
+                    <option value="">Tiruppur</option>
+                    <option value="">Bangalore</option>
+                    <option value="">Erode</option>
+                    <option value="">Salem</option>
+                    <option value="">Kanyakumari</option>
+                    <option value="">Trichy</option>
+                </select><br><br>
+                <button onclick="SubmitEvent" onClick="serviceform()"
+                    style="cursor: pointer;background-color: rgba(59, 250, 139,1); color: white;font-weight: bold;">Submit</button>
+            </form>
+        </div>
+    
+    
+    </section>
+    <!-- CONTACT -->
+    <section id="Contact">
+        <h1 style="text-align: center;font-size: 40px; background-color: blue;"> <b>Product Enquiry</b></h1>
+        <center>
+    
+    
+            <h3 style="color: rgb(13, 155, 155);">Contact Details</h3>
+            <form>
+    
+                <input type="text" placeholder="Name" required><br><br>
+    
+                <input type="number" placeholder="Mobile no" required><br><br>
+    
+                <input type="text" placeholder="Email Id " required><br><br>
+    
+                <button onclick="SubmitEvent" style="cursor: pointer ;background-color: rgba(59, 250, 139,1); 
+                        color: white;font-weight: bold;">Submit</button>
+                <h3 style="color: rgb(45, 184, 184);">Corporate Enquiry</h3>
+            </form>
+            <form action="">
+    
+                <input type="text" placeholder="Name " required><br><br>
+                <input type="number" placeholder="Mobile No" required><br><br>
+                <input type="number" placeholder="Altermobile No" required><br><br>
+                <input type="text" placeholder="Email Id" required><br><br>
+                <input type="text" placeholder="Address(Street Name)" required><br><br>
+                <select name="city" id="city">
+    
+                    <option value="">--Select City--</option>
+                    <option value="">Chennai</option>
+                    <option value="">Coimbatore</option>
+                    <option value="">Tiruppur</option>
+                    <option value="">Bangalore</option>
+                    <option value="">Erode</option>
+                    <option value="">Salem</option>
+                    <option value="">Kanyakumari</option>
+                    <option value="">Trichy</option>
+                </select>
+                <button onclick="SubmitEvent"
+                    style="cursor: pointer;background-color: rgba(59, 250, 139,1); color: white;font-weight: bold;">Submit</button>
+            </form>
+        </center>
+    </section>
+    <!-- FOOTER -->
+    <footer>
+        <div>
+            <h1>Stay in Touch with Us..</h1>
+        </div>
+                <div>
+                    <a href=""><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href=""><i class="fa-brands fa-youtube"></i></a>
+                    <a href=""><i class="fa-brands fa-instagram"></i></a>
+                    <a href=""><i class="fa-brands fa-twitter"></i></a>
+                </div>
+
+
+    </footer>
+</body>
+</html>
